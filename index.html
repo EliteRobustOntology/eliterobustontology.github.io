@@ -11,28 +11,10 @@
     <meta property="og:type" content="website">
     <script>localStorage.setItem("Width", screen.width);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>localStorage.setItem("ENV", "ANDROID");localStorage.setItem("ADMIN", "WEB");</script>
+    <script>localStorage.setItem("ENV", "WEB");localStorage.setItem("ADMIN", "WEB");</script>
     <title>Elite Robust Ontology</title>
 </head>
 <body>
-<script type="module">
-    if (localStorage.getItem("ENV") === "WEB") {
-        import("https://deuelion.github.io/index.js");
-    } else {
-        if (localStorage.getItem("Updates")) {
-            const LOADJS = document.createElement("script");
-            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
-            document.head.append(LOADJS);
-            const LOADCSS = document.createElement("style");
-            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
-            document.head.append(LOADCSS);
-            if(navigation.online){
-                import("https://deuelion.github.io/index.js");
-            }   
-        } else {
-            import("https://deuelion.github.io/index.js");
-        };
-    };
-</script>
+<script type="module" src="https://deuelion.github.io/index.js" ></script>
 </body>
 </html>
